@@ -1,0 +1,8 @@
+description: "Space-checked vector and matrix types forming the category of vector spaces and linear maps, parameterized by scalar type and coordinate space for Swift."
+topics:
+  - primitives
+  - algebra
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
