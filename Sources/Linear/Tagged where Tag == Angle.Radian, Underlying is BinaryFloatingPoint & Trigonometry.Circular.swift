@@ -8,8 +8,8 @@ where Tag == Angle.Radian, Underlying: BinaryFloatingPoint & Trigonometry.Circul
 
     @inlinable
     public static func atan2<Space>(
-        y: Displacement.Y<Space>.Value<Underlying>,
-        x: Displacement.X<Space>.Value<Underlying>
+        y: Space::Space.Displacement.Y<Space>.Value<Underlying>,
+        x: Space::Space.Displacement.X<Space>.Value<Underlying>
     ) -> Self {
         Self(_unchecked: Underlying.atan2(y.underlying, x.underlying))
     }

@@ -8,21 +8,21 @@ extension Linear: Sendable where Scalar: Sendable {}
 
 extension Linear {
 
-    public typealias Dx = Displacement.X<Space>.Value<Scalar>
+    public typealias Dx = Space::Space.Displacement.X<Space>.Value<Scalar>
 
-    public typealias Dy = Displacement.Y<Space>.Value<Scalar>
+    public typealias Dy = Space::Space.Displacement.Y<Space>.Value<Scalar>
 
-    public typealias Dz = Displacement.Z<Space>.Value<Scalar>
+    public typealias Dz = Space::Space.Displacement.Z<Space>.Value<Scalar>
 
-    public typealias Dw = Displacement.W<Space>.Value<Scalar>
+    public typealias Dw = Space::Space.Displacement.W<Space>.Value<Scalar>
 
     public typealias Magnitude = Space::Magnitude<Space>.Value<Scalar>
 
-    public typealias Width = Extent.X<Space>.Value<Scalar>
+    public typealias Width = Space::Space.Extent.X<Space>.Value<Scalar>
 
-    public typealias Height = Extent.Y<Space>.Value<Scalar>
+    public typealias Height = Space::Space.Extent.Y<Space>.Value<Scalar>
 
-    public typealias Depth = Extent.Z<Space>.Value<Scalar>
+    public typealias Depth = Space::Space.Extent.Z<Space>.Value<Scalar>
 }
 
 extension Linear {
