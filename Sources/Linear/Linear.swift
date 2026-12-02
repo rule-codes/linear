@@ -16,7 +16,7 @@ extension Linear {
 
     public typealias Dw = Space::Space.Displacement.W<Space>.Value<Scalar>
 
-    public typealias Magnitude = Space::Magnitude<Space>.Value<Scalar>
+    public typealias Magnitude = Space::Space.Magnitude<Space>.Value<Scalar>
 
     public typealias Width = Space::Space.Extent.X<Space>.Value<Scalar>
 
@@ -27,19 +27,19 @@ extension Linear {
 
 extension Linear {
 
-    public typealias Length = Space::Length<Space, Scalar>
+    public typealias Length = Space::Space.Length<Space, Scalar>
 
-    public typealias Radius = Space::Radius<Space, Scalar>
+    public typealias Radius = Space::Space.Radius<Space, Scalar>
 
-    public typealias Diameter = Space::Diameter<Space, Scalar>
+    public typealias Diameter = Space::Space.Diameter<Space, Scalar>
 
-    public typealias Distance = Space::Distance<Space, Scalar>
+    public typealias Distance = Space::Space.Distance<Space, Scalar>
 
-    public typealias Circumference = Space::Circumference<Space, Scalar>
+    public typealias Circumference = Space::Space.Circumference<Space, Scalar>
 
-    public typealias Perimeter = Space::Perimeter<Space, Scalar>
+    public typealias Perimeter = Space::Space.Perimeter<Space, Scalar>
 
-    public typealias ArcLength = Space::ArcLength<Space, Scalar>
+    public typealias ArcLength = Space::Space.ArcLength<Space, Scalar>
 
-    public typealias Area = Space::Area<Space>.Value<Scalar>
+    public typealias Area = Space::Space.Area<Space>.Value<Scalar>
 }
