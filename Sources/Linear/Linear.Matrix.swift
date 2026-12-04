@@ -1,4 +1,6 @@
 public import Angle
+public import Finite
+public import Index
 public import Matrix
 public import Scale
 public import Tagged
@@ -29,23 +31,31 @@ extension Linear.Matrix: Sendable where Scalar: Sendable {}
 
 extension Linear.Matrix {
 
+    /// The entry in `row` and `column`.
     @inlinable
-    public subscript(row: Int, column: Int) -> Scalar {
-        get { rows[row][column] }
-        set { rows[row][column] = newValue }
+    public subscript(
+        row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>,
+        column: Index<Scalar>.Bounded<Columns>
+    ) -> Scalar {
+        get { rows[Int(bitPattern: row.underlying.underlying)][Int(bitPattern: column.underlying.underlying)] }
+        set {
+            let entry = Int(bitPattern: column.underlying.underlying)
+            rows[Int(bitPattern: row.underlying.underlying)][entry] = newValue
+        }
     }
 
+    /// The entries of `row`.
     @inlinable
-    public subscript(row row: Int) -> InlineArray<Columns, Scalar> {
-        get { rows[row] }
-        set { rows[row] = newValue }
+    public subscript(row row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>) -> InlineArray<Columns, Scalar> {
+        get { rows[Int(bitPattern: row.underlying.underlying)] }
+        set { rows[Int(bitPattern: row.underlying.underlying)] = newValue }
     }
 }
 
 extension Linear.Matrix: Equatable where Scalar: Equatable {
 
     @inlinable
-    public static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs._storage == rhs._storage
     }
 }
@@ -109,7 +119,7 @@ extension Linear.Matrix where Rows == Columns, Scalar: AdditiveArithmetic {
     public static func trace(_ matrix: Self) -> Scalar {
         var sum: Scalar = .zero
         (0..<Rows).forEach { i in
-            sum += matrix[i, i]
+            sum += matrix.rows[i][i]
         }
         return sum
     }
@@ -329,5 +339,76 @@ extension Linear.Matrix {
             }
         }
         return Linear<Result, Space>.Matrix<Rows, Columns>(rows: result)
+    }
+}
+
+extension Linear.Matrix where Scalar: Swift::Numeric {
+
+    @inlinable
+    public static func * (lhs: Self, rhs: Linear.Vector<Columns>) -> Linear.Vector<Rows> {
+        Linear.Vector<Rows>(lhs._storage.applied(to: rhs._storage).components)
+    }
+}
+
+extension Linear.Matrix where Scalar: Swift::Numeric {
+
+    @inlinable
+    public func multiplied<let P: Int>(by rhs: Linear.Matrix<Columns, P>) -> Linear.Matrix<Rows, P> {
+        Linear.Matrix<Rows, P>(rows: _storage.multiplied(by: rhs._storage).rows)
+    }
+
+    @inlinable
+    public static func * <let P: Int>(
+        lhs: Self,
+        rhs: Linear.Matrix<Columns, P>
+    ) -> Linear.Matrix<Rows, P> {
+        lhs.multiplied(by: rhs)
+    }
+}
+
+extension Linear.Matrix where Scalar: Swift::Numeric, Rows == Columns {
+
+    @inlinable
+    public static func *= (lhs: inout Self, rhs: Self) {
+        lhs = lhs * rhs
+    }
+}
+
+extension Linear.Matrix where Scalar: SignedNumeric {
+
+    @inlinable
+    public static prefix func - (value: borrowing Self) -> Self {
+        var result = value.rows
+        for i in 0..<Rows {
+            for j in 0..<Columns {
+                result[i][j] = -value.rows[i][j]
+            }
+        }
+        return Self(rows: result)
+    }
+}
+
+extension Linear.Matrix where Scalar: AdditiveArithmetic {
+
+    @inlinable
+    public static func + (lhs: borrowing Self, rhs: borrowing Self) -> Self {
+        var result = lhs.rows
+        for i in 0..<Rows {
+            for j in 0..<Columns {
+                result[i][j] = lhs.rows[i][j] + rhs.rows[i][j]
+            }
+        }
+        return Self(rows: result)
+    }
+
+    @inlinable
+    public static func - (lhs: borrowing Self, rhs: borrowing Self) -> Self {
+        var result = lhs.rows
+        for i in 0..<Rows {
+            for j in 0..<Columns {
+                result[i][j] = lhs.rows[i][j] - rhs.rows[i][j]
+            }
+        }
+        return Self(rows: result)
     }
 }

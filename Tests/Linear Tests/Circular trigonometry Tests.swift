@@ -69,7 +69,7 @@ func `Polar construction requires only circular trigonometry`() {
 func `Signed angle uses the circular atan2 capability`() {
     let right = Vector(dx: 1, dy: 0)
     let down = Vector(dx: 0, dy: -1)
-    #expect(abs(right.signedAngle(to: down).underlying + Double.pi / 2) < 1e-12)
+    #expect(abs(right.rotation(to: down).underlying + Double.pi / 2) < 1e-12)
 }
 
 @Test

@@ -1,3 +1,5 @@
+public import Finite
+public import Index
 public import Space
 public import Tagged
 public import Vector
@@ -28,7 +30,7 @@ extension Linear.Vector: Sendable where Scalar: Sendable {}
 extension Linear.Vector: Equatable where Scalar: Equatable {
 
     @inlinable
-    public static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs._storage == rhs._storage
     }
 }
@@ -66,11 +68,13 @@ extension Linear {
 
 extension Linear.Vector {
 
+    /// The component at `index`.
     @inlinable
-    public subscript(index: Int) -> Scalar {
-        get { components[index] }
-        set { components[index] = newValue }
+    public subscript(index: Index<Scalar>.Bounded<N>) -> Scalar {
+        get { components[Int(bitPattern: index.underlying.underlying)] }
+        set { components[Int(bitPattern: index.underlying.underlying)] = newValue }
     }
+
 }
 
 extension Linear.Vector {
@@ -105,23 +109,15 @@ extension Linear.Vector where Scalar: AdditiveArithmetic {
 
 extension Linear.Vector where Scalar: FloatingPoint {
 
+    @available(*, deprecated, message: "rewrite: dot($0, $0)")
     @inlinable
     public static func lengthSquared(_ vector: Self) -> Scalar {
-        var sum = Scalar.zero
-        (0..<N).forEach { i in
-            sum += vector.components[i] * vector.components[i]
-        }
-        return sum
-    }
-
-    @inlinable
-    public var lengthSquared: Scalar {
-        Self.lengthSquared(self)
+        dot(vector, vector)
     }
 
     @inlinable
     public static func length(_ vector: Self) -> Linear.Length {
-        Linear.Length(_unchecked: lengthSquared(vector).squareRoot())
+        Linear.Length(_unchecked: dot(vector, vector).squareRoot())
     }
 
     @inlinable
@@ -156,7 +152,7 @@ extension Linear.Vector where Scalar: FloatingPoint {
 
     @inlinable
     public static func projection(_ vector: Self, onto other: Self) -> Self {
-        let otherLenSq = lengthSquared(other)
+        let otherLenSq = dot(other, other)
         guard otherLenSq > 0 else { return .zero }
         let scale = dot(vector, other) / otherLenSq
         return other * scale
@@ -321,6 +317,63 @@ extension Linear.Vector {
         var result = a.components
         (0..<N).forEach { i in
             result[i] = combine(a.components[i], b.components[i])
+        }
+        return Self(result)
+    }
+}
+
+extension Linear.Vector where Scalar: FloatingPoint {
+
+    @inlinable
+    package static func * (lhs: borrowing Self, rhs: Scalar) -> Self {
+        var result = lhs.components
+        for i in 0..<N {
+            result[i] = lhs.components[i] * rhs
+        }
+        return Self(result)
+    }
+
+    @inlinable
+    package static func / (lhs: borrowing Self, rhs: Scalar) -> Self {
+        var result = lhs.components
+        for i in 0..<N {
+            result[i] = lhs.components[i] / rhs
+        }
+        return Self(result)
+    }
+}
+
+extension Linear.Vector where Scalar: SignedNumeric {
+
+    @inlinable
+    @_disfavoredOverload
+    public static prefix func - (value: borrowing Self) -> Self {
+        var result = value.components
+        for i in 0..<N {
+            result[i] = -value.components[i]
+        }
+        return Self(result)
+    }
+}
+
+extension Linear.Vector where Scalar: AdditiveArithmetic {
+
+    @inlinable
+    @_disfavoredOverload
+    public static func + (lhs: borrowing Self, rhs: borrowing Self) -> Self {
+        var result = lhs.components
+        for i in 0..<N {
+            result[i] = lhs.components[i] + rhs.components[i]
+        }
+        return Self(result)
+    }
+
+    @inlinable
+    @_disfavoredOverload
+    public static func - (lhs: borrowing Self, rhs: borrowing Self) -> Self {
+        var result = lhs.components
+        for i in 0..<N {
+            result[i] = lhs.components[i] - rhs.components[i]
         }
         return Self(result)
     }
