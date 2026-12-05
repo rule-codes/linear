@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Linear", targets: ["Linear"]),
-        .library(name: "Linear Standard Library Integration", targets: ["Linear Standard Library Integration"]),
-        .library(name: "Linear Foundation Library Integration", targets: ["Linear Foundation Library Integration"]),
-        .library(name: "Linear Test Support", targets: ["Linear Test Support"]),
+        .library(name: "Linear", targets: ["Linear"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
@@ -41,6 +38,8 @@ let package = Package(
             url: "https://github.com/rule-codes/tagged",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/index", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: ["Tagged"]),
     ],
     targets: [
         .target(
@@ -53,31 +52,10 @@ let package = Package(
                 .product(name: "Scale", package: "scale"),
                 .product(name: "Trigonometry", package: "trigonometry"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Finite", package: "finite"),
             ],
             path: "Sources/Linear"
-        ),
-        .target(
-            name: "Linear Standard Library Integration",
-            dependencies: [
-                .target(name: "Linear")
-            ],
-            path: "Sources/Linear Standard Library Integration"
-        ),
-        .target(
-            name: "Linear Foundation Library Integration",
-            dependencies: [
-                .target(name: "Linear"),
-                .target(name: "Linear Standard Library Integration"),
-            ],
-            path: "Sources/Linear Foundation Library Integration"
-        ),
-        .target(
-            name: "Linear Test Support",
-            dependencies: [
-                .target(name: "Linear"),
-                .product(name: "Tagged Test Support", package: "tagged"),
-            ],
-            path: "Tests/Support"
         ),
         .testTarget(
             name: "Linear Tests",
@@ -85,9 +63,6 @@ let package = Package(
                 .target(name: "Linear"),
                 .product(name: "Trigonometry", package: "trigonometry"),
                 .product(name: "Tagged", package: "tagged"),
-                .target(name: "Linear Test Support"),
-                .target(name: "Linear Standard Library Integration"),
-                .target(name: "Linear Foundation Library Integration"),
             ],
             path: "Tests/Linear Tests"
         ),

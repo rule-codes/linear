@@ -44,14 +44,30 @@ extension Linear.Vector where N == 2, Scalar: BinaryFloatingPoint & Trigonometry
         Self.angle(self, to: other)
     }
 
+    /// The rotation that turns the direction of `lhs` to the direction of `rhs`: positive counterclockwise, in
+    /// `-π ... π`. `angle(_:to:)` is its magnitude.
     @inlinable
-    public static func signedAngle(_ lhs: Self, to rhs: Self) -> Angle.Radian.Value<Scalar> {
+    public static func rotation(_ lhs: Self, to rhs: Self) -> Angle.Radian.Value<Scalar> {
         Angle.Radian.Value(_unchecked: Scalar.atan2(Self.cross(lhs, rhs).underlying, dot(lhs, rhs)))
     }
 
+    @available(*, deprecated, renamed: "rotation(_:to:)")
+    @inlinable
+    public static func signedAngle(_ lhs: Self, to rhs: Self) -> Angle.Radian.Value<Scalar> {
+        rotation(lhs, to: rhs)
+    }
+
+    /// The rotation that turns this vector's direction to the direction of `other`: positive counterclockwise, in
+    /// `-π ... π`. `rotated(by: rotation(to: other))` points the way `other` does.
+    @inlinable
+    public func rotation(to other: Self) -> Angle.Radian.Value<Scalar> {
+        Self.rotation(self, to: other)
+    }
+
+    @available(*, deprecated, renamed: "rotation(to:)")
     @inlinable
     public func signedAngle(to other: Self) -> Angle.Radian.Value<Scalar> {
-        Self.signedAngle(self, to: other)
+        rotation(to: other)
     }
 
     @inlinable

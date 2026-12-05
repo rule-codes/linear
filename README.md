@@ -14,10 +14,12 @@ Use this package when you do vector and matrix arithmetic inside a coordinate sp
   - The 2×2 `decomposition` is `nil` exactly when the first column is zero.
 - Every zero test is an exact comparison with no tolerance. A nearly singular matrix still inverts, and a tiny vector still normalizes.
 - `Linear.Matrix.rotation(_:)` is counterclockwise for positive angles (`a = cos`, `b = -sin`, `c = sin`, `d = cos`), and so is `rotated(by:)`.
-  - `signedAngle(to:)` is positive counterclockwise, from `atan2(cross, dot)`.
+  - `rotation(to:)` is the signed angle: positive counterclockwise, from `atan2(cross, dot)`.
   - `angle(to:)` is unsigned, from `acos`.
   - `angle` is `atan2(dy, dx)`.
 - `rotation(cos:sin:)` takes any two values without checking that they lie on the unit circle.
 - `map` visits each scalar exactly once, in index order (row by row for a matrix). It stops at the first thrown error and rethrows it with its own type. Empty shapes never call the transform.
+- A component's position is an `Index<Scalar>.Bounded<N>`, a matrix row's an `Index<InlineArray<Columns, Scalar>>.Bounded<Rows>` and a column's an `Index<Scalar>.Bounded<Columns>`, so a position past the end cannot be written. An integer literal is such a position (`v[0]`, `m[1, 0]`).
+- A vector's squared length is its dot product with itself, `v.dot(v)`.
 - A vector encodes as a flat array. Decoding throws unless the array has exactly N elements of the scalar type. A 2×2 matrix encodes as the keyed object `{"a","b","c","d"}`.
 - The angle operations need `Scalar: BinaryFloatingPoint & Trigonometry.Circular`. This package conforms no scalar type to `Trigonometry.Circular`, so the caller supplies that conformance (the tests conform `Double` through Foundation).

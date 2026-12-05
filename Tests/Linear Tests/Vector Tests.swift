@@ -33,7 +33,7 @@ extension `Vector Tests` {
             #expect(visited == [3, 1, 2])
             #expect(mapped[0] == "3" && mapped[2] == "2")
             visited = []
-            do {
+            do throws(MappingFailure) {
                 let _: Linear<Int, Drawing>.Vector<3> = try vector.map { (value: Int) throws(MappingFailure) in
                     visited.append(value)
                     if value == 1 { throw .stop }
@@ -99,7 +99,7 @@ extension `Vector Tests` {
             #expect(visited == [1, 2, 3, 4])
             #expect(result[1, 0] == "3")
             visited = []
-            do {
+            do throws(MappingFailure) {
                 let _ = try matrix.map { (value: Int) throws(MappingFailure) in
                     visited.append(value)
                     if value == 2 { throw .stop }

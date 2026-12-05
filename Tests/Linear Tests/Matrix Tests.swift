@@ -5,13 +5,13 @@ import Testing
 
 @Suite
 struct `Linear.Matrix Tests` {
-    typealias Mat2x2 = Linear<Double, Void>.Matrix2x2
-    typealias Mat3x3 = Linear<Double, Void>.Matrix3x3
+    typealias Matrix2x2 = Linear<Double, Void>.Matrix2x2
+    typealias Matrix3x3 = Linear<Double, Void>.Matrix3x3
     typealias Vec2 = Linear<Double, Void>.Vector<2>
 
     @Test
     func `2x2 matrix construction with a,b,c,d`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         #expect(m.a == 1)
         #expect(m.b == 2)
         #expect(m.c == 3)
@@ -20,7 +20,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Subscript access`() {
-        var m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        var m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         #expect(m[0, 0] == 1)
         #expect(m[0, 1] == 2)
         #expect(m[1, 0] == 3)
@@ -32,7 +32,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Identity matrix`() {
-        let id = Mat2x2.identity
+        let id = Matrix2x2.identity
         #expect(id.a == 1)
         #expect(id.b == 0)
         #expect(id.c == 0)
@@ -41,7 +41,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `3x3 identity matrix`() {
-        let id = Mat3x3.identity
+        let id = Matrix3x3.identity
         #expect(id[0, 0] == 1)
         #expect(id[0, 1] == 0)
         #expect(id[1, 1] == 1)
@@ -50,7 +50,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Zero matrix`() {
-        let zero = Mat2x2.zero
+        let zero = Matrix2x2.zero
         #expect(zero.a == 0)
         #expect(zero.b == 0)
         #expect(zero.c == 0)
@@ -59,8 +59,8 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Matrix addition`() {
-        let a = Mat2x2(a: 1, b: 2, c: 3, d: 4)
-        let b = Mat2x2(a: 5, b: 6, c: 7, d: 8)
+        let a = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        let b = Matrix2x2(a: 5, b: 6, c: 7, d: 8)
         let sum = a + b
         #expect(sum.a == 6)
         #expect(sum.b == 8)
@@ -70,8 +70,8 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Matrix subtraction`() {
-        let a = Mat2x2(a: 5, b: 6, c: 7, d: 8)
-        let b = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let a = Matrix2x2(a: 5, b: 6, c: 7, d: 8)
+        let b = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         let diff = a - b
         #expect(diff.a == 4)
         #expect(diff.b == 4)
@@ -81,7 +81,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Scalar multiplication`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         let scaled = m.map { $0 * 2 }
         #expect(scaled.a == 2)
         #expect(scaled.b == 4)
@@ -91,7 +91,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Negation`() {
-        let m = Mat2x2(a: 1, b: -2, c: 3, d: -4)
+        let m = Matrix2x2(a: 1, b: -2, c: 3, d: -4)
         let neg = -m
         #expect(neg.a == -1)
         #expect(neg.b == 2)
@@ -101,7 +101,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Matrix-vector multiplication`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         let v = Vec2(dx: 1, dy: 1)
         let result = m * v
         #expect(result.dx == 3)
@@ -110,8 +110,8 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Matrix-matrix multiplication`() {
-        let a = Mat2x2(a: 1, b: 2, c: 3, d: 4)
-        let b = Mat2x2(a: 5, b: 6, c: 7, d: 8)
+        let a = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        let b = Matrix2x2(a: 5, b: 6, c: 7, d: 8)
         let result = a.multiplied(by: b)
 
         #expect(result.a == 19)
@@ -122,15 +122,15 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Identity multiplication`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
-        let id = Mat2x2.identity
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        let id = Matrix2x2.identity
         let result = m.multiplied(by: id)
         #expect(result == m)
     }
 
     @Test
     func `Transpose`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         let t = m.transpose
         #expect(t.a == 1)
         #expect(t.b == 3)
@@ -140,14 +140,14 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `2x2 determinant`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         #expect(m.determinant == -2)
     }
 
     @Test
     func `3x3 determinant`() {
 
-        var m = Mat3x3.zero
+        var m = Matrix3x3.zero
         m[0, 0] = 1
         m[0, 1] = 2
         m[0, 2] = 3
@@ -163,7 +163,7 @@ struct `Linear.Matrix Tests` {
     @Test
     func `3x3 non-singular determinant`() {
 
-        var m = Mat3x3.zero
+        var m = Matrix3x3.zero
         m[0, 0] = 1
         m[1, 1] = 2
         m[2, 2] = 3
@@ -172,7 +172,7 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `2x2 inverse`() {
-        let m = Mat2x2(a: 4, b: 7, c: 2, d: 6)
+        let m = Matrix2x2(a: 4, b: 7, c: 2, d: 6)
 
         guard let inv = m.inverse else {
             #expect(Bool(false), "Matrix should be invertible")
@@ -186,13 +186,13 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Singular matrix has no inverse`() {
-        let m = Mat2x2(a: 1, b: 2, c: 2, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 2, d: 4)
         #expect(m.inverse == nil)
     }
 
     @Test
     func `Inverse * original = identity`() {
-        let m = Mat2x2(a: 4, b: 7, c: 2, d: 6)
+        let m = Matrix2x2(a: 4, b: 7, c: 2, d: 6)
         guard let inv = m.inverse else {
             #expect(Bool(false), "Matrix should be invertible")
             return
@@ -206,13 +206,13 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Trace`() {
-        let m = Mat2x2(a: 1, b: 2, c: 3, d: 4)
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
         #expect(m.trace == 5)
     }
 
     @Test
     func `3x3 trace`() {
-        var m = Mat3x3.zero
+        var m = Matrix3x3.zero
         m[0, 0] = 1
         m[1, 1] = 2
         m[2, 2] = 3
@@ -221,9 +221,9 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Matrix equality`() {
-        let a = Mat2x2(a: 1, b: 2, c: 3, d: 4)
-        let b = Mat2x2(a: 1, b: 2, c: 3, d: 4)
-        let c = Mat2x2(a: 1, b: 2, c: 3, d: 5)
+        let a = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        let b = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        let c = Matrix2x2(a: 1, b: 2, c: 3, d: 5)
         #expect(a == b)
         #expect(a != c)
     }
@@ -250,8 +250,8 @@ struct `Linear.Matrix Tests` {
 
     @Test
     func `Compound multiplication concatenates on the right`() {
-        let scale = Mat2x2(a: 2, b: 0, c: 0, d: 3)
-        let shear = Mat2x2(a: 1, b: 1, c: 0, d: 1)
+        let scale = Matrix2x2(a: 2, b: 0, c: 0, d: 3)
+        let shear = Matrix2x2(a: 1, b: 1, c: 0, d: 1)
         var accumulated = scale
         accumulated *= shear
         #expect(accumulated == scale * shear)
