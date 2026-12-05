@@ -18,7 +18,7 @@ private typealias Vector = Linear<Double, Void>.Vector<2>
 @Test
 func `Matrix rotation and angle extraction reuse the circular capability`() {
     typealias Matrix = Linear<Double, Void>.Matrix<2, 2>
-    let angle = Radian(_unchecked: Double.pi / 3)
+    let angle = Angle.Radian.Value(_unchecked: Double.pi / 3)
     let matrix = Matrix.rotation(angle)
     let parts = matrix.decomposition
     #expect(abs((parts?.rotation.underlying ?? .nan) - angle.underlying) < 1e-12)
@@ -31,7 +31,7 @@ func `Matrix rotation and angle extraction reuse the circular capability`() {
 @Test
 func `Decomposition of a sheared matrix recovers rotation, scale and shear`() throws {
     typealias Matrix = Linear<Double, Void>.Matrix<2, 2>
-    let angle = Radian(_unchecked: Double.pi / 5)
+    let angle = Angle.Radian.Value(_unchecked: Double.pi / 5)
     let matrix = Matrix.rotation(angle) * Matrix.scale(x: 2, y: 3) * Matrix.shear(x: 0.5, y: 0)
     let parts = try #require(matrix.decomposition)
     #expect(abs(parts.rotation.underlying - angle.underlying) < 1e-12)
@@ -60,7 +60,7 @@ func `Decomposition carries a reflection in the y scale and is nil for a zero fi
 
 @Test
 func `Polar construction requires only circular trigonometry`() {
-    let vector = Vector.unit(at: Radian(_unchecked: Double.pi / 2))
+    let vector = Vector.unit(at: Angle.Radian.Value(_unchecked: Double.pi / 2))
     #expect(abs(vector.dx.underlying) < 1e-12)
     #expect(abs(vector.dy.underlying - 1) < 1e-12)
 }
@@ -75,7 +75,7 @@ func `Signed angle uses the circular atan2 capability`() {
 @Test
 func `Rotating by a quarter turn preserves the vector length`() {
     let vector = Vector(dx: 3, dy: 4)
-    let rotated = vector.rotated(by: Radian(_unchecked: Double.pi / 2))
+    let rotated = vector.rotated(by: Angle.Radian.Value(_unchecked: Double.pi / 2))
     #expect(abs(rotated.dx.underlying + 4) < 1e-12)
     #expect(abs(rotated.dy.underlying - 3) < 1e-12)
     #expect(abs(rotated.length.underlying - 5) < 1e-12)

@@ -253,12 +253,12 @@ extension Linear.Matrix
 where Rows == 2, Columns == 2, Scalar: BinaryFloatingPoint & Trigonometry.Circular {
 
     @inlinable
-    public static func rotation(_ angle: Radian<Scalar>) -> Self {
+    public static func rotation(_ angle: Angle.Radian.Value<Scalar>) -> Self {
         rotation(cos: angle.cos.value, sin: angle.sin.value)
     }
 
     @inlinable
-    public static func rotation(_ angle: Degree<Scalar>) -> Self {
+    public static func rotation(_ angle: Angle.Degree.Value<Scalar>) -> Self {
         rotation(angle.radians)
     }
 }
@@ -275,17 +275,17 @@ where Rows == 2, Columns == 2, Scalar: BinaryFloatingPoint & Trigonometry.Circul
     @inlinable
     public static func decomposition(
         _ matrix: Self
-    ) -> (rotation: Angle::Radian<Scalar>, scale: (x: Scalar, y: Scalar), shear: Scalar)? {
+    ) -> (rotation: Angle.Radian.Value<Scalar>, scale: (x: Scalar, y: Scalar), shear: Scalar)? {
         let lengthSquared = matrix.a * matrix.a + matrix.c * matrix.c
         guard lengthSquared != 0 else { return nil }
         let sx = lengthSquared.squareRoot()
         let sy = (matrix.a * matrix.d - matrix.b * matrix.c) / sx
         let shear = (matrix.a * matrix.b + matrix.c * matrix.d) / lengthSquared
-        return (Radian(_unchecked: Scalar.atan2(matrix.c, matrix.a)), (sx, sy), shear)
+        return (Angle.Radian.Value(_unchecked: Scalar.atan2(matrix.c, matrix.a)), (sx, sy), shear)
     }
 
     @inlinable
-    public var decomposition: (rotation: Angle::Radian<Scalar>, scale: (x: Scalar, y: Scalar), shear: Scalar)? {
+    public var decomposition: (rotation: Angle.Radian.Value<Scalar>, scale: (x: Scalar, y: Scalar), shear: Scalar)? {
         Self.decomposition(self)
     }
 }
