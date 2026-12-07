@@ -7,7 +7,7 @@ public func * <Scalar: FloatingPoint, Space, let N: Int>(
     rhs: Scale<1, Scalar>
 ) -> Linear<Scalar, Space>.Vector<N> {
     var result = lhs.components
-    (0..<N).forEach { i in
+    for i in 0..<N {
         result[i] = lhs.components[i] * rhs.value
     }
     return Linear<Scalar, Space>.Vector<N>(result)
@@ -19,7 +19,7 @@ public func * <Scalar: FloatingPoint, Space, let N: Int>(
     rhs: Linear<Scalar, Space>.Vector<N>
 ) -> Linear<Scalar, Space>.Vector<N> {
     var result = rhs.components
-    (0..<N).forEach { i in
+    for i in 0..<N {
         result[i] = lhs.value * rhs.components[i]
     }
     return Linear<Scalar, Space>.Vector<N>(result)
@@ -31,7 +31,7 @@ public func / <Scalar: FloatingPoint, Space, let N: Int>(
     rhs: Scale<1, Scalar>
 ) -> Linear<Scalar, Space>.Vector<N> {
     var result = lhs.components
-    (0..<N).forEach { i in
+    for i in 0..<N {
         result[i] = lhs.components[i] / rhs.value
     }
     return Linear<Scalar, Space>.Vector<N>(result)
@@ -43,7 +43,7 @@ public func dot<Scalar: Swift::Numeric, Space, let N: Int>(
     _ rhs: Linear<Scalar, Space>.Vector<N>
 ) -> Scalar {
     var sum: Scalar = .zero
-    (0..<N).forEach { i in
+    for i in 0..<N {
         sum += lhs.components[i] * rhs.components[i]
     }
     return sum

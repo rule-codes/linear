@@ -315,7 +315,7 @@ extension Linear.Vector {
     @inlinable
     public static func zip(_ a: Self, _ b: Self, _ combine: (Scalar, Scalar) -> Scalar) -> Self {
         var result = a.components
-        (0..<N).forEach { i in
+        for i in 0..<N {
             result[i] = combine(a.components[i], b.components[i])
         }
         return Self(result)
