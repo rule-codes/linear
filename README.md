@@ -1,6 +1,6 @@
 # linear
 
-Use this package when you do vector and matrix arithmetic inside a coordinate space (a drawing, a page, a scene). It keeps vectors from different spaces apart and returns typed quantities such as `Linear.Length`, `Linear.Distance`, `Linear.Area` and `Radian`. Start from `Linear.Vector<N>` and `Linear.Matrix<Rows, Columns>`. `Space` is a phantom tag (`Void` works). If the numbers belong to no space and you need no typed results, use the vector and matrix types of swift-vector and swift-matrix instead. `Linear` stores its values in them.
+Use this package when you do vector and matrix arithmetic inside a coordinate space (a drawing, a page, a scene). It keeps vectors from different spaces apart and returns typed quantities such as `Linear.Length`, `Linear.Distance`, `Linear.Area` and `Radian`. Start from `Linear.Vector<N>` and `Linear.Matrix<Rows, Columns>`. `Space` is a phantom tag (`Void` works). If the numbers belong to no space and you need no typed results, use the vector and matrix types of vector and matrix instead. `Linear` stores its values in them.
 
 ## Laws
 
