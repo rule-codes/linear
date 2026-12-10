@@ -40,6 +40,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: ["Tagged"]),
+        .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
     ],
     targets: [
         .target(
@@ -63,6 +64,7 @@ let package = Package(
                 .target(name: "Linear"),
                 .product(name: "Trigonometry", package: "trigonometry"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Numeric", package: "numeric"),
             ],
             path: "Tests/Linear Tests"
         ),

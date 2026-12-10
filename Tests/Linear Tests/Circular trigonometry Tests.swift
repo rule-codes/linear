@@ -1,17 +1,7 @@
-import Foundation
 import Linear
+import Numeric
 import Testing
-public import Trigonometry
-
-extension Double: @retroactive Trigonometry.Circular {
-    public static func sin(_ x: Double) -> Double { Foundation.sin(x) }
-    public static func cos(_ x: Double) -> Double { Foundation.cos(x) }
-    public static func tan(_ x: Double) -> Double { Foundation.tan(x) }
-    public static func asin(_ x: Double) -> Double { Foundation.asin(x) }
-    public static func acos(_ x: Double) -> Double { Foundation.acos(x) }
-    public static func atan(_ x: Double) -> Double { Foundation.atan(x) }
-    public static func atan2(_ y: Double, _ x: Double) -> Double { Foundation.atan2(y, x) }
-}
+import Trigonometry
 
 private typealias Vector = Linear<Double, Void>.Vector<2>
 

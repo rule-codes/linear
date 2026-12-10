@@ -6,7 +6,7 @@ public import Vector
 
 extension Linear {
 
-    public struct Vector<let N: Int> {
+    @frozen public struct Vector<let N: Int> {
         @usableFromInline
         internal var _storage: Vector::Vector<N, Scalar>
 
@@ -68,7 +68,6 @@ extension Linear {
 
 extension Linear.Vector {
 
-    /// The component at `index`.
     @inlinable
     public subscript(index: Index<Scalar>.Bounded<N>) -> Scalar {
         get { components[Int(bitPattern: index.underlying.underlying)] }
@@ -378,3 +377,5 @@ extension Linear.Vector where Scalar: AdditiveArithmetic {
         return Self(result)
     }
 }
+
+extension Linear.Vector: AdditiveArithmetic where Scalar: AdditiveArithmetic {}

@@ -8,7 +8,7 @@ public import Trigonometry
 
 extension Linear {
 
-    public struct Matrix<let Rows: Int, let Columns: Int> {
+    @frozen public struct Matrix<let Rows: Int, let Columns: Int> {
 
         @usableFromInline
         internal var _storage: Matrix::Matrix<Rows, Columns, Scalar>
@@ -31,7 +31,6 @@ extension Linear.Matrix: Sendable where Scalar: Sendable {}
 
 extension Linear.Matrix {
 
-    /// The entry in `row` and `column`.
     @inlinable
     public subscript(
         row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>,
@@ -44,7 +43,6 @@ extension Linear.Matrix {
         }
     }
 
-    /// The entries of `row`.
     @inlinable
     public subscript(row row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>) -> InlineArray<Columns, Scalar> {
         get { rows[Int(bitPattern: row.underlying.underlying)] }
@@ -276,12 +274,6 @@ where Rows == 2, Columns == 2, Scalar: BinaryFloatingPoint & Trigonometry.Circul
 extension Linear.Matrix
 where Rows == 2, Columns == 2, Scalar: BinaryFloatingPoint & Trigonometry.Circular {
 
-    /// Splits the matrix into a rotation, an axis scale and a horizontal shear,
-    /// so that `matrix == rotation(r) * scale(x: sx, y: sy) * shear(x: k, y: 0)`.
-    ///
-    /// The rotation is the direction of the first column, `sx` its length, `sy` the
-    /// determinant over `sx` (negative for a reflection) and `k` the first column's
-    /// share of the second, over `sx²`. Returns `nil` when the first column is zero.
     @inlinable
     public static func decomposition(
         _ matrix: Self
