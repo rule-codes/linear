@@ -108,12 +108,6 @@ extension Linear.Vector where Scalar: AdditiveArithmetic {
 
 extension Linear.Vector where Scalar: FloatingPoint {
 
-    @available(*, deprecated, message: "rewrite: dot($0, $0)")
-    @inlinable
-    public static func lengthSquared(_ vector: Self) -> Scalar {
-        dot(vector, vector)
-    }
-
     @inlinable
     public static func length(_ vector: Self) -> Linear.Length {
         Linear.Length(_unchecked: dot(vector, vector).squareRoot())

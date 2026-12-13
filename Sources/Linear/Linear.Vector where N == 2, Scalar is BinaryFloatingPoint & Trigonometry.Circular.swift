@@ -49,21 +49,9 @@ extension Linear.Vector where N == 2, Scalar: BinaryFloatingPoint & Trigonometry
         Angle.Radian.Value(_unchecked: Scalar.atan2(Self.cross(lhs, rhs).underlying, dot(lhs, rhs)))
     }
 
-    @available(*, deprecated, renamed: "rotation(_:to:)")
-    @inlinable
-    public static func signedAngle(_ lhs: Self, to rhs: Self) -> Angle.Radian.Value<Scalar> {
-        rotation(lhs, to: rhs)
-    }
-
     @inlinable
     public func rotation(to other: Self) -> Angle.Radian.Value<Scalar> {
         Self.rotation(self, to: other)
-    }
-
-    @available(*, deprecated, renamed: "rotation(to:)")
-    @inlinable
-    public func signedAngle(to other: Self) -> Angle.Radian.Value<Scalar> {
-        rotation(to: other)
     }
 
     @inlinable
