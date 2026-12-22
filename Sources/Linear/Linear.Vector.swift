@@ -157,16 +157,6 @@ extension Linear.Vector where Scalar: FloatingPoint {
     }
 
     @inlinable
-    public static func rejection(_ vector: Self, from other: Self) -> Self {
-        vector - projection(vector, onto: other)
-    }
-
-    @inlinable
-    public func rejection(from other: borrowing Self) -> Self {
-        Self.rejection(self, from: other)
-    }
-
-    @inlinable
     public static func distance(_ lhs: Self, to rhs: Self) -> Linear.Distance {
         Linear.Distance(_unchecked: length(lhs - rhs).underlying)
     }
@@ -300,18 +290,6 @@ extension Linear.Vector where N == 4 {
         self.init([
             vector3.dx.underlying, vector3.dy.underlying, vector3.dz.underlying, dw.underlying,
         ])
-    }
-}
-
-extension Linear.Vector {
-
-    @inlinable
-    public static func zip(_ a: Self, _ b: Self, _ combine: (Scalar, Scalar) -> Scalar) -> Self {
-        var result = a.components
-        for i in 0..<N {
-            result[i] = combine(a.components[i], b.components[i])
-        }
-        return Self(result)
     }
 }
 

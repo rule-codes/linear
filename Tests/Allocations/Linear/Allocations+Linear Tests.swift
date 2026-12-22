@@ -17,10 +17,6 @@
                 Benchmark.consume(factor * vector)
             }
             Self.record("/(_:_:)", expected: 0) { Benchmark.consume(vector / factor) }
-            Self.record("dot(_:_:)", expected: 0) {
-                Benchmark.consume(dot(vector, vector))
-                Benchmark.consume(dot(flat, flat))
-            }
             Self.record("Tagged::Tagged.atan2(y:x:)", expected: 0) {
                 Benchmark.consume(Angle.Radian.Value<Swift.Double>.atan2(y: flat.dy, x: flat.dx))
             }
@@ -109,9 +105,6 @@
             Self.record("Linear.Vector.map(_:)", expected: 0) { Benchmark.consume(vector.map { $0 * 2 }) }
             Self.record("Linear.Vector.subscript(_:)", expected: 0) { Benchmark.consume(vector[2]) }
             Self.record("Linear.Vector.zero", expected: 0) { Benchmark.consume(Plane.Vector<4>.zero) }
-            Self.record("Linear.Vector.zip(_:_:_:)", expected: 0) {
-                Benchmark.consume(Plane.Vector<3>.zip(vector, other) { $0 + $1 })
-            }
             Self.record("Linear.Vector.length", expected: 0) { Benchmark.consume(vector.length) }
             Self.record("Linear.Vector.length(_:)", expected: 0) { Benchmark.consume(Plane.Vector<3>.length(vector)) }
             Self.record("Linear.Vector.normalized", expected: 0) { Benchmark.consume(vector.normalized) }
@@ -123,10 +116,6 @@
             Self.record("Linear.Vector.projection(onto:)", expected: 0) { Benchmark.consume(vector.projection(onto: other)) }
             Self.record("Linear.Vector.projection(_:onto:)", expected: 0) {
                 Benchmark.consume(Plane.Vector<3>.projection(vector, onto: other))
-            }
-            Self.record("Linear.Vector.rejection(from:)", expected: 0) { Benchmark.consume(vector.rejection(from: other)) }
-            Self.record("Linear.Vector.rejection(_:from:)", expected: 0) {
-                Benchmark.consume(Plane.Vector<3>.rejection(vector, from: other))
             }
             Self.record("Linear.Vector.distance(to:)", expected: 0) { Benchmark.consume(vector.distance(to: other)) }
             Self.record("Linear.Vector.distance(_:to:)", expected: 0) {

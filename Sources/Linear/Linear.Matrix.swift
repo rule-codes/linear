@@ -176,16 +176,6 @@ extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: Swift::Numeric {
 extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: FloatingPoint {
 
     @inlinable
-    public static func isInvertible(_ matrix: Self) -> Bool {
-        determinant(matrix) != 0
-    }
-
-    @inlinable
-    public var isInvertible: Bool {
-        Self.isInvertible(self)
-    }
-
-    @inlinable
     public static func inverse(_ matrix: Self) -> Self? {
         let det = determinant(matrix)
         guard det != 0 else { return nil }

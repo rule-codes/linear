@@ -1,3 +1,4 @@
+import Scale
 import Tagged
 import Testing
 
@@ -255,5 +256,26 @@ struct `Linear.Matrix Tests` {
         var accumulated = scale
         accumulated *= shear
         #expect(accumulated == scale * shear)
+    }
+
+    @Test
+    func `the entries of a 2x2 matrix can each be set`() {
+        var m = Matrix2x2.zero
+        m.a = 1
+        m.b = 2
+        m.c = 3
+        m.d = 4
+        #expect(m == Matrix2x2(a: 1, b: 2, c: 3, d: 4))
+    }
+
+    @Test
+    func `equal matrices hash alike`() {
+        let m = Matrix2x2(a: 1, b: 2, c: 3, d: 4)
+        #expect(Set([m, m, Matrix2x2.identity]).count == 2)
+    }
+
+    @Test
+    func `scaling by a factor scales both axes`() {
+        #expect(Matrix2x2.scale(Scale<1, Double>(3)) == Matrix2x2(a: 3, b: 0, c: 0, d: 3))
     }
 }

@@ -82,3 +82,29 @@ func `Angle between parallel vectors is not NaN when rounding pushes the cosine 
     #expect(!reversed.underlying.isNaN)
     #expect(abs(reversed.underlying - Double.pi) < 1e-12)
 }
+
+@Test
+func `The angle of a vector and the polar form at that angle are inverse`() {
+    let vector = Vector.polar(length: 2, angle: Angle.Radian.Value(_unchecked: Double.pi / 6))
+    #expect(abs(vector.angle.underlying - Double.pi / 6) < 1e-12)
+    #expect(abs(vector.length.underlying - 2) < 1e-12)
+}
+
+@Test
+func `Degrees rotate vectors and matrices as the same radians do`() {
+    typealias Matrix = Linear<Double, Void>.Matrix<2, 2>
+    let quarter = Angle.Degree.Value(_unchecked: Double(90))
+    let vector = Vector(dx: 1, dy: 0)
+    let rotated = vector.rotated(by: quarter)
+    #expect(abs(rotated.dx.underlying) < 1e-12)
+    #expect(abs(rotated.dy.underlying - 1) < 1e-12)
+    let turned = Matrix.rotation(quarter) * vector
+    #expect(abs(turned.dy.underlying - 1) < 1e-12)
+}
+
+@Test
+func `atan2 of coordinates gives the angle of the vector`() {
+    let vector = Vector(dx: -1, dy: 1)
+    let angle = Angle.Radian.Value.atan2(y: vector.dy, x: vector.dx)
+    #expect(abs(angle.underlying - 3 * Double.pi / 4) < 1e-12)
+}

@@ -1,5 +1,6 @@
 import Foundation
 import Linear
+import Scale
 import Testing
 
 private enum Drawing {}
@@ -120,5 +121,79 @@ extension `Vector Tests` {
             #expect(try JSONDecoder().decode([String: Int].self, from: data) == ["a": 1, "b": 2, "c": 3, "d": 4])
             #expect(try JSONDecoder().decode(M.self, from: data) == original)
         }
+    }
+}
+
+extension `Vector Tests`.`Linear atom delegation` {
+    private typealias Plane = Linear<Double, Drawing>
+
+    @Test func `a scale multiplies and divides each component, on either side`() {
+        let vector = Plane.Vector<3>([1, 2, 4])
+        let double = Scale<1, Double>(2)
+        #expect((vector * double).components[2] == 8)
+        #expect((double * vector).components[1] == 4)
+        #expect((vector / double).components[0] == 0.5)
+    }
+
+    @Test func `addition, subtraction and negation work component by component`() {
+        let a = Plane.Vector<3>([1, 2, 3])
+        let b = Plane.Vector<3>([4, 6, 8])
+        #expect(a + b == Plane.Vector<3>([5, 8, 11]))
+        #expect(b - a == Plane.Vector<3>([3, 4, 5]))
+        #expect(-a == Plane.Vector<3>([-1, -2, -3]))
+        #expect(a + .zero == a)
+    }
+
+    @Test func `normalizing gives unit length and keeps zero at zero`() {
+        let vector = Plane.Vector<2>([3, 4])
+        #expect(vector.normalized == Plane.Vector<2>([0.6, 0.8]))
+        #expect(Plane.Vector<2>.zero.normalized == .zero)
+    }
+
+    @Test func `projection keeps the part along the other vector`() {
+        let vector = Plane.Vector<2>([3, 4])
+        let axis = Plane.Vector<2>([2, 0])
+        #expect(vector.dot(axis) == 6)
+        #expect(vector.projection(onto: axis) == Plane.Vector<2>([3, 0]))
+        #expect(vector.projection(onto: .zero) == .zero)
+    }
+
+    @Test func `distance is the length of the difference`() {
+        let origin = Plane.Vector<2>.zero
+        #expect(origin.distance(to: Plane.Vector<2>([3, 4])).underlying == 5)
+    }
+
+    @Test func `the coordinates of two, three and four dimensions read and write their component`() {
+        var flat = Plane.Vector<2>([1, 2])
+        flat.dx = 5
+        flat.dy = 6
+        #expect(flat.components[0] == 5 && flat.components[1] == 6)
+
+        var space = Plane.Vector<3>(flat, dz: 7)
+        #expect(space.dx.underlying == 5 && space.dy.underlying == 6 && space.dz.underlying == 7)
+        space.dx = 1
+        space.dy = 2
+        space.dz = 3
+        #expect(space == Plane.Vector<3>(dx: 1, dy: 2, dz: 3))
+
+        var four = Plane.Vector<4>(space, dw: 4)
+        #expect(four.dx.underlying == 1 && four.dy.underlying == 2 && four.dz.underlying == 3)
+        #expect(four.dw.underlying == 4)
+        four.dx = 5
+        four.dy = 6
+        four.dz = 7
+        four.dw = 8
+        #expect(four == Plane.Vector<4>(dx: 5, dy: 6, dz: 7, dw: 8))
+    }
+
+    @Test func `cross products follow the right hand rule`() {
+        let x = Plane.Vector<2>([1, 0])
+        let y = Plane.Vector<2>([0, 1])
+        #expect(x.cross(y).underlying == 1)
+        #expect(y.cross(x).underlying == -1)
+        let i = Plane.Vector<3>([1, 0, 0])
+        let j = Plane.Vector<3>([0, 1, 0])
+        #expect(i.cross(j) == Plane.Vector<3>([0, 0, 1]))
+        #expect(j.cross(i) == Plane.Vector<3>([0, 0, -1]))
     }
 }

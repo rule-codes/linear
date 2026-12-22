@@ -65,6 +65,7 @@ let package = Package(
                 .product(name: "Trigonometry", package: "trigonometry"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Numeric", package: "numeric"),
+                .product(name: "Scale", package: "scale"),
             ],
             path: "Tests/Linear Tests"
         ),
