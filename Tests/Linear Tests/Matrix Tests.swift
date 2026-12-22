@@ -192,6 +192,17 @@ struct `Linear.Matrix Tests` {
     }
 
     @Test
+    func `A matrix inverts by its shape, not by the size of its entries`() throws {
+        for size in [1e200, 1e-200] {
+            let matrix = Matrix2x2(a: size, b: 0, c: 0, d: size)
+            let inverse = try #require(matrix.inverse)
+            #expect(abs(inverse.a * size - 1) < 1e-15 && abs(inverse.d * size - 1) < 1e-15)
+        }
+        let rounded = Matrix2x2(a: 0.1, b: 0.3, c: 0.1 * 0.7, d: 0.3 * 0.7)
+        #expect(rounded.inverse == nil)
+    }
+
+    @Test
     func `Inverse * original = identity`() {
         let m = Matrix2x2(a: 4, b: 7, c: 2, d: 6)
         guard let inv = m.inverse else {

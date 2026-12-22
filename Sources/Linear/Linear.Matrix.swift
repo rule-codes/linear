@@ -164,7 +164,7 @@ extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: Swift::Numeric {
 
     @inlinable
     public static func determinant(_ matrix: Self) -> Scalar {
-        matrix.a * matrix.d - matrix.b * matrix.c
+        matrix._storage.determinant
     }
 
     @inlinable
@@ -177,15 +177,11 @@ extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: FloatingPoint {
 
     @inlinable
     public static func inverse(_ matrix: Self) -> Self? {
-        let det = determinant(matrix)
-        guard det != 0 else { return nil }
-        let invDet: Scalar = 1 / det
-        return Self(
-            a: matrix.d * invDet,
-            b: -matrix.b * invDet,
-            c: -matrix.c * invDet,
-            d: matrix.a * invDet
-        )
+        do throws(Matrix::Matrix<2, 2, Scalar>.Error) {
+            return Self(rows: try matrix._storage.inverted().rows)
+        } catch {
+            return nil
+        }
     }
 
     @inlinable
@@ -286,21 +282,7 @@ extension Linear.Matrix where Rows == 3, Columns == 3, Scalar: Swift::Numeric {
 
     @inlinable
     public static func determinant(_ matrix: Self) -> Scalar {
-        let a = matrix[0, 0]
-        let b = matrix[0, 1]
-        let c = matrix[0, 2]
-        let d = matrix[1, 0]
-        let e = matrix[1, 1]
-        let f = matrix[1, 2]
-        let g = matrix[2, 0]
-        let h = matrix[2, 1]
-        let i = matrix[2, 2]
-
-        let cofactor0 = e * i - f * h
-        let cofactor1 = d * i - f * g
-        let cofactor2 = d * h - e * g
-
-        return a * cofactor0 - b * cofactor1 + c * cofactor2
+        matrix._storage.determinant
     }
 
     @inlinable
@@ -315,12 +297,7 @@ extension Linear.Matrix {
     public func map<Result, E: Swift::Error>(
         _ transform: (Scalar) throws(E) -> Result
     ) throws(E) -> Linear<Result, Space>.Matrix<Rows, Columns> {
-        let result: InlineArray<Rows, InlineArray<Columns, Result>> = try InlineArray { row throws(E) in
-            try InlineArray { column throws(E) in
-                try transform(rows[row][column])
-            }
-        }
-        return Linear<Result, Space>.Matrix<Rows, Columns>(rows: result)
+        Linear<Result, Space>.Matrix<Rows, Columns>(rows: try _storage.map(transform).rows)
     }
 }
 
