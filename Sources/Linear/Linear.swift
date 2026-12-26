@@ -1,7 +1,7 @@
 public import Space
 public import Tagged
 
-@frozen public enum Linear<Scalar: ~Copyable, Space>: ~Copyable {}
+public enum Linear<Scalar: ~Copyable, Space>: ~Copyable {}
 
 extension Linear: Copyable where Scalar: Copyable {}
 extension Linear: Sendable where Scalar: Sendable {}
