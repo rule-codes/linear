@@ -86,7 +86,8 @@ extension `Vector Tests` {
             }
             #expect(result.rows.count == 3)
             #expect(calls == 0)
-            let product: Linear<Int, Drawing>.Matrix<3, 3> = transposed.multiplied(by: noRows)
+            let none = Linear<Double, Drawing>.Matrix<0, 3>(rows: [])
+            let product: Linear<Double, Drawing>.Matrix<3, 3> = none.transpose.multiplied(by: none)
             #expect(product == .zero)
         }
 

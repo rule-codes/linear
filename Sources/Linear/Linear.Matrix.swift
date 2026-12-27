@@ -155,7 +155,7 @@ extension Linear.Matrix where Rows == 2, Columns == 2 {
     }
 }
 
-extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: Swift::Numeric {
+extension Linear.Matrix where Rows == 2, Columns == 2, Scalar: FloatingPoint {
 
     @inlinable
     public static func determinant(_ matrix: Self) -> Scalar {
@@ -273,7 +273,7 @@ where Rows == 2, Columns == 2, Scalar: BinaryFloatingPoint & Trigonometry.Circul
     }
 }
 
-extension Linear.Matrix where Rows == 3, Columns == 3, Scalar: Swift::Numeric {
+extension Linear.Matrix where Rows == 3, Columns == 3, Scalar: FloatingPoint {
 
     @inlinable
     public static func determinant(_ matrix: Self) -> Scalar {
@@ -296,7 +296,7 @@ extension Linear.Matrix {
     }
 }
 
-extension Linear.Matrix where Scalar: Swift::Numeric {
+extension Linear.Matrix where Scalar: FloatingPoint {
 
     @inlinable
     public static func * (lhs: Self, rhs: Linear.Vector<Columns>) -> Linear.Vector<Rows> {
@@ -304,7 +304,7 @@ extension Linear.Matrix where Scalar: Swift::Numeric {
     }
 }
 
-extension Linear.Matrix where Scalar: Swift::Numeric {
+extension Linear.Matrix where Scalar: FloatingPoint {
 
     @inlinable
     public func multiplied<let P: Int>(by rhs: Linear.Matrix<Columns, P>) -> Linear.Matrix<Rows, P> {
@@ -320,7 +320,7 @@ extension Linear.Matrix where Scalar: Swift::Numeric {
     }
 }
 
-extension Linear.Matrix where Scalar: Swift::Numeric, Rows == Columns {
+extension Linear.Matrix where Scalar: FloatingPoint, Rows == Columns {
 
     @inlinable
     public static func *= (lhs: inout Self, rhs: Self) {
