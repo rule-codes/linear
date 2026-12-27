@@ -38,10 +38,7 @@ extension Linear.Matrix {
         column: Index<Scalar>.Bounded<Columns>
     ) -> Scalar {
         get { rows[row.underlying][column.underlying] }
-        set {
-            let entry = Int(bitPattern: column.underlying.underlying)
-            rows[Int(bitPattern: row.underlying.underlying)][entry] = newValue
-        }
+        set { rows[row.underlying][column.underlying] = newValue }
     }
 
     @inlinable
