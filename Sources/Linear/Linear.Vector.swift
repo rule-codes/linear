@@ -70,8 +70,8 @@ extension Linear.Vector {
 
     @inlinable
     public subscript(index: Index<Scalar>.Bounded<N>) -> Scalar {
-        get { components[Int(bitPattern: index.underlying.underlying)] }
-        set { components[Int(bitPattern: index.underlying.underlying)] = newValue }
+        get { components[index.underlying] }
+        set { components[index.underlying] = newValue }
     }
 
 }
@@ -83,11 +83,7 @@ extension Linear.Vector {
         _ other: borrowing Linear<U, Space>.Vector<N>,
         _ transform: (U) throws(E) -> Scalar
     ) throws(E) {
-        let source = other.components
-        let components: InlineArray<N, Scalar> = try InlineArray { index throws(E) in
-            try transform(source[index])
-        }
-        self.init(components)
+        self.init(try other._storage.map(transform).components)
     }
 
     @inlinable
@@ -122,7 +118,7 @@ extension Linear.Vector where Scalar: FloatingPoint {
     public static func normalized(_ vector: Self) -> Self {
         let len = length(vector).underlying
         guard len > 0 else { return .zero }
-        return vector / len
+        return Self(vector._storage.divided(by: len).components)
     }
 
     @inlinable
@@ -148,7 +144,7 @@ extension Linear.Vector where Scalar: FloatingPoint {
         let otherLenSq = dot(other, other)
         guard otherLenSq > 0 else { return .zero }
         let scale = dot(vector, other) / otherLenSq
-        return other * scale
+        return Self(other._storage.scaled(by: scale).components)
     }
 
     @inlinable
@@ -235,17 +231,7 @@ extension Linear.Vector where N == 3, Scalar: SignedNumeric {
 
     @inlinable
     public static func cross(_ lhs: Self, _ rhs: Self) -> Self {
-        let lx = lhs.dx.underlying
-        let ly = lhs.dy.underlying
-        let lz = lhs.dz.underlying
-        let rx = rhs.dx.underlying
-        let ry = rhs.dy.underlying
-        let rz = rhs.dz.underlying
-        return Self(
-            dx: Linear.Dx(_unchecked: ly * rz - lz * ry),
-            dy: Linear.Dy(_unchecked: lz * rx - lx * rz),
-            dz: Linear.Dz(_unchecked: lx * ry - ly * rx)
-        )
+        Self(lhs._storage.cross(rhs._storage).components)
     }
 
     @inlinable
@@ -293,37 +279,12 @@ extension Linear.Vector where N == 4 {
     }
 }
 
-extension Linear.Vector where Scalar: FloatingPoint {
-
-    @inlinable
-    package static func * (lhs: borrowing Self, rhs: Scalar) -> Self {
-        var result = lhs.components
-        for i in 0..<N {
-            result[i] = lhs.components[i] * rhs
-        }
-        return Self(result)
-    }
-
-    @inlinable
-    package static func / (lhs: borrowing Self, rhs: Scalar) -> Self {
-        var result = lhs.components
-        for i in 0..<N {
-            result[i] = lhs.components[i] / rhs
-        }
-        return Self(result)
-    }
-}
-
 extension Linear.Vector where Scalar: SignedNumeric {
 
     @inlinable
     @_disfavoredOverload
     public static prefix func - (value: borrowing Self) -> Self {
-        var result = value.components
-        for i in 0..<N {
-            result[i] = -value.components[i]
-        }
-        return Self(result)
+        Self((-value._storage).components)
     }
 }
 
@@ -332,21 +293,13 @@ extension Linear.Vector where Scalar: AdditiveArithmetic {
     @inlinable
     @_disfavoredOverload
     public static func + (lhs: borrowing Self, rhs: borrowing Self) -> Self {
-        var result = lhs.components
-        for i in 0..<N {
-            result[i] = lhs.components[i] + rhs.components[i]
-        }
-        return Self(result)
+        Self((lhs._storage + rhs._storage).components)
     }
 
     @inlinable
     @_disfavoredOverload
     public static func - (lhs: borrowing Self, rhs: borrowing Self) -> Self {
-        var result = lhs.components
-        for i in 0..<N {
-            result[i] = lhs.components[i] - rhs.components[i]
-        }
-        return Self(result)
+        Self((lhs._storage - rhs._storage).components)
     }
 }
 

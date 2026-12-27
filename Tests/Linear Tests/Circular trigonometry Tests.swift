@@ -108,3 +108,10 @@ func `atan2 of coordinates gives the angle of the vector`() {
     let angle = Angle.Radian.Value.atan2(y: vector.dy, x: vector.dx)
     #expect(abs(angle.underlying - 3 * Double.pi / 4) < 1e-12)
 }
+
+@Test
+func `The angle to a vector without length is zero`() {
+    let vector = Vector(dx: 3, dy: 4)
+    #expect(vector.angle(to: .zero) == .zero)
+    #expect(Vector.zero.angle(to: vector) == .zero)
+}

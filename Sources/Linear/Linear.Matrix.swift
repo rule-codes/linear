@@ -21,6 +21,7 @@ extension Linear {
 }
 
 extension Linear.Matrix {
+    @inlinable
     public var rows: InlineArray<Rows, InlineArray<Columns, Scalar>> {
         get { _storage.rows }
         set { _storage.rows = newValue }
@@ -36,7 +37,7 @@ extension Linear.Matrix {
         row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>,
         column: Index<Scalar>.Bounded<Columns>
     ) -> Scalar {
-        get { rows[Int(bitPattern: row.underlying.underlying)][Int(bitPattern: column.underlying.underlying)] }
+        get { rows[row.underlying][column.underlying] }
         set {
             let entry = Int(bitPattern: column.underlying.underlying)
             rows[Int(bitPattern: row.underlying.underlying)][entry] = newValue
@@ -45,8 +46,8 @@ extension Linear.Matrix {
 
     @inlinable
     public subscript(row row: Index<InlineArray<Columns, Scalar>>.Bounded<Rows>) -> InlineArray<Columns, Scalar> {
-        get { rows[Int(bitPattern: row.underlying.underlying)] }
-        set { rows[Int(bitPattern: row.underlying.underlying)] = newValue }
+        get { rows[row.underlying] }
+        set { rows[row.underlying] = newValue }
     }
 }
 
@@ -88,13 +89,7 @@ where Rows == Columns, Scalar: AdditiveArithmetic & ExpressibleByIntegerLiteral 
 
     @inlinable
     public static var identity: Self {
-        var rows = InlineArray<Rows, InlineArray<Columns, Scalar>>(
-            repeating: InlineArray(repeating: .zero)
-        )
-        for i in 0..<Rows {
-            rows[i][i] = 1
-        }
-        return Self(rows: rows)
+        Self(rows: InlineArray { row in InlineArray { column in row == column ? 1 : .zero } })
     }
 }
 
@@ -116,7 +111,7 @@ extension Linear.Matrix where Rows == Columns, Scalar: AdditiveArithmetic {
     @inlinable
     public static func trace(_ matrix: Self) -> Scalar {
         var sum: Scalar = .zero
-        for i in 0..<Rows {
+        for i in matrix.rows.indices {
             sum += matrix.rows[i][i]
         }
         return sum
@@ -337,13 +332,11 @@ extension Linear.Matrix where Scalar: SignedNumeric {
 
     @inlinable
     public static prefix func - (value: borrowing Self) -> Self {
-        var result = value.rows
-        for i in 0..<Rows {
-            for j in 0..<Columns {
-                result[i][j] = -value.rows[i][j]
-            }
+        var result = copy value
+        for row in result._storage.rows.indices {
+            result._storage.rows[row] = (-Linear.Vector(result._storage.rows[row])).components
         }
-        return Self(rows: result)
+        return result
     }
 }
 
@@ -351,23 +344,21 @@ extension Linear.Matrix where Scalar: AdditiveArithmetic {
 
     @inlinable
     public static func + (lhs: borrowing Self, rhs: borrowing Self) -> Self {
-        var result = lhs.rows
-        for i in 0..<Rows {
-            for j in 0..<Columns {
-                result[i][j] = lhs.rows[i][j] + rhs.rows[i][j]
-            }
+        var result = copy lhs
+        for row in result._storage.rows.indices {
+            result._storage.rows[row] =
+                (Linear.Vector(result._storage.rows[row]) + Linear.Vector(rhs._storage.rows[row])).components
         }
-        return Self(rows: result)
+        return result
     }
 
     @inlinable
     public static func - (lhs: borrowing Self, rhs: borrowing Self) -> Self {
-        var result = lhs.rows
-        for i in 0..<Rows {
-            for j in 0..<Columns {
-                result[i][j] = lhs.rows[i][j] - rhs.rows[i][j]
-            }
+        var result = copy lhs
+        for row in result._storage.rows.indices {
+            result._storage.rows[row] =
+                (Linear.Vector(result._storage.rows[row]) - Linear.Vector(rhs._storage.rows[row])).components
         }
-        return Self(rows: result)
+        return result
     }
 }

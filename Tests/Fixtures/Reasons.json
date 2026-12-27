@@ -1,0 +1,100 @@
+[
+  {
+    "place": "Sources/Linear/Linear+Arithmetic.swift * call",
+    "digest": "f6093ee1f9559843-a43606931abfb21d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums and products round and never trap; the call into vector does nothing else that can stop.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift trace arithmetic",
+    "digest": "3f0b96cf6344a05a-3f3f33ed7da819a6",
+    "claim": "precondition",
+    "reason": "The sum is the one the scalar's own protocol gives, and that protocol lets it neither fail nor return nothing. It stops where the sum of the diagonal does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift trace index",
+    "digest": "d95d5795642bb704-3f3f33ed7da819a6",
+    "claim": "safe",
+    "reason": "i comes from matrix.rows.indices, so it is at least 0 and below Rows, and the extension that holds trace requires Rows == Columns, so i is below the Columns entries of each row too.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift + index",
+    "digest": "bea7e77c9705146b-e02ad3360fdb9927",
+    "claim": "safe",
+    "reason": "row comes from result._storage.rows.indices, and result is a copy of lhs. Both operands are Self, so rhs has the same Rows rows as lhs.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift - index",
+    "digest": "95cfbdf9eec47ebc-d2ec6ae42b2e2d0b",
+    "claim": "safe",
+    "reason": "row comes from result._storage.rows.indices, and result is a copy of lhs. Both operands are Self, so rhs has the same Rows rows as lhs.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift dot call",
+    "digest": "a508811fb5b784ec-a43606931abfb21d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums and products round and never trap; the call into vector does nothing else that can stop.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift projection call",
+    "digest": "dec9de4f898ee96d-a43606931abfb21d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums and products round and never trap; the call into vector does nothing else that can stop.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift cross call",
+    "digest": "12996e9893165891-a43606931abfb21d",
+    "claim": "precondition",
+    "reason": "The arithmetic of a cross product is the one the scalar's own protocol gives, and that protocol lets it neither fail nor return nothing. It stops where a product of two components, or a difference of two, does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift - call",
+    "digest": "3c6236a65867310a-7f5aff078328a7b3",
+    "claim": "precondition",
+    "reason": "The negation is the one the scalar's own protocol gives, and that protocol lets it neither fail nor return nothing. It stops where the negative of a component does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift + call",
+    "digest": "cb234a122923f813-7f5aff078328a7b3",
+    "claim": "precondition",
+    "reason": "The sum is the one the scalar's own protocol gives, and that protocol lets it neither fail nor return nothing. It stops where a component of the sum does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift - call",
+    "digest": "fba56066ffee88dc-7f5aff078328a7b3",
+    "claim": "precondition",
+    "reason": "The difference is the one the scalar's own protocol gives, and that protocol lets it neither fail nor return nothing. It stops where a component of the difference does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift trace call",
+    "digest": "3cc125fff1932b3c-3f3f33ed7da819a6",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own sum, which its protocol lets neither fail nor return nothing. It stops where the sum of the diagonal does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Matrix.swift - call",
+    "digest": "e92a08fc7ec30be5-092521de2f5ad691",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own negation, which its protocol lets neither fail nor return nothing. It stops where the negative of an entry does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  },
+  {
+    "place": "Sources/Linear/Linear.Vector.swift cross call",
+    "digest": "7e4a1aa411bedf73-a43606931abfb21d",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own arithmetic, which its protocol lets neither fail nor return nothing. It stops where a product of two components, or a difference of two, does not fit an integer scalar; for floating-point scalars it never stops. Linear overflow Tests hold the first value that stops.",
+    "writer": 9741
+  }
+]
