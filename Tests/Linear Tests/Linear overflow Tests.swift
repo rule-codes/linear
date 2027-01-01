@@ -1,4 +1,5 @@
 import Linear
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private enum Pixels {}
@@ -22,7 +23,7 @@ private typealias Narrow = Linear<Int8, Pixels>
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A vector sum, difference and negation stop past the scalar`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Narrow.Vector<1>([127]) + Narrow.Vector<1>([1]) == .zero)
@@ -33,14 +34,14 @@ private typealias Narrow = Linear<Int8, Pixels>
             await #expect(processExitsWith: .failure) { #expect(-Narrow.Vector<1>([-128]) == .zero) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A cross product stops past the scalar`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Narrow.Vector<3>([0, 8, 0]).cross(Narrow.Vector<3>([0, 0, 16])) == .zero)
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A matrix negation and a trace stop past the scalar`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(-Narrow.Matrix<1, 1>(rows: [[-128]]) == .zero)
